@@ -1,0 +1,17 @@
+services:
+  dashboard:
+    build: .
+    image: workforce-analytics:latest
+    ports:
+      - "5006:5006"
+    environment:
+      WORKFORCE_LOG_LEVEL: INFO
+      WORKFORCE_SEED: "42"
+      # Must match the host:port used in the browser.
+      ALLOWED_WEBSOCKET_ORIGIN: localhost:5006
+    volumes:
+      - workforce-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  workforce-data:

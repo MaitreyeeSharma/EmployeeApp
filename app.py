@@ -46,13 +46,13 @@ def dashboard(*_):
     return pn.Column(
         pn.pane.Markdown("### Workforce overview"),
         cards([("Closing headcount", f"{w.closing:,}"), ("Hires", w.hires), ("Exits", w.exits), ("Period attrition", fmt(w.attrition_pct, "%"))]),
-        pn.pane.Plotly(px.line(monthly, x="Month", y="Headcount", markers=True, title="Headcount trend"), height=310),
-        pn.Row(pn.pane.Plotly(px.bar(monthly, x="Month", y=["Hires","Exits"], barmode="group", title="Monthly movements"), height=330),
-               pn.pane.Plotly(px.bar(breakdown, x="Department", y="Headcount", title="Closing headcount by department"), height=330)),
+        pn.pane.Plotly(px.line(monthly, x="Month", y="Headcount", markers=True, title="Headcount trend", template="plotly_white", color_discrete_sequence=["#176B87"]), height=310),
+        pn.Row(pn.pane.Plotly(px.bar(monthly, x="Month", y=["Hires","Exits"], barmode="group", title="Monthly movements", template="plotly_white", color_discrete_sequence=["#176B87", "#E09F3E"], labels={"value": "Employees", "variable": "Movement"}), height=330),
+               pn.pane.Plotly(px.bar(breakdown, x="Department", y="Headcount", title="Closing headcount by department", template="plotly_white", color_discrete_sequence=["#176B87"]), height=330)),
         pn.pane.Markdown("### Recruitment cohort"),
         cards([("Applications", r["applications"]), ("Offers", r["offers"]), ("Offer acceptance", fmt(r["offer_acceptance_pct"], "%")),
                ("Median time to hire", fmt(r["median_time_to_hire_days"], " days"))]),
-        pn.pane.Plotly(px.funnel(funnel, x="Count", y="Stage", title="Stage conversion by period end"), height=390),
+        pn.pane.Plotly(px.funnel(funnel, x="Count", y="Stage", title="Stage conversion by period end", template="plotly_white", color_discrete_sequence=["#176B87"]), height=390),
         pn.widgets.Tabulator(funnel.round(2), disabled=True, show_index=False),
         pn.pane.Markdown("**Interpretation:** recruitment measures follow applications submitted in the selected period and only count stages reached by the period end. The most recent cohorts may be incomplete. Attrition is not annualized.")
     )

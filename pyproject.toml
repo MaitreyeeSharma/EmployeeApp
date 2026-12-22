@@ -1,0 +1,117 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workforce-analytics"
+dynamic = ["version"]
+description = "Interactive workforce and recruitment analytics on a synthetic HR warehouse."
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["analytics", "hr", "panel", "plotly", "sqlite"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Private :: Do Not Upload",
+]
+dependencies = [
+  "openpyxl>=3.1,<4",
+  "pandas>=2.2,<3",
+  "panel>=1.5,<2",
+  "plotly>=5.24,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.13,<2",
+  "pandas-stubs>=2.2,<3",
+  "pre-commit>=3.7",
+  "pytest>=8.2",
+  "pytest-cov>=5",
+  "ruff>=0.9,<0.10",
+]
+capture = ["playwright>=1.45,<2"]
+
+[project.urls]
+Repository = "https://github.com/MaitreyeeSharma/EmployeeApp"
+
+[tool.setuptools.dynamic]
+version = { attr = "workforce.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+workforce = ["py.typed"]
+
+# --- Linting and formatting -------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+  "SIM", # flake8-simplify
+  "N",   # pep8-naming
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["workforce"]
+
+# --- Type checking ----------------------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+mypy_path = "src"
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+# Panel and Plotly are dynamically typed; treat them as Any rather than chasing their internals.
+[[tool.mypy.overrides]]
+module = ["panel.*", "plotly.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+# --- Tests and coverage -----------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+  "-ra",
+  "--strict-markers",
+  "--cov=workforce",
+  "--cov-report=term-missing",
+  "--cov-fail-under=85",
+]
+markers = [
+  "smoke: builds the Panel dashboard end to end (slower; exercises UI dependencies)",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["workforce"]
+# Panel layout code is exercised by the smoke tests but not meaningfully unit-testable.
+omit = ["*/workforce/dashboard/*"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+exclude_also = ['if __name__ == "__main__":']

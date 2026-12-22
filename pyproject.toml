@@ -99,7 +99,7 @@ pythonpath = ["src"]
 addopts = [
   "-ra",
   "--strict-markers",
-  "--cov=workforce",
+  "--cov",
   "--cov-report=term-missing",
   "--cov-fail-under=85",
 ]
@@ -109,7 +109,7 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["workforce"]
+source = ["src/workforce"]
 # Panel layout code is exercised by the smoke tests but not meaningfully unit-testable.
 omit = ["*/workforce/dashboard/*"]
 

@@ -2,6 +2,10 @@
 
 An executive Human Capital analytics portfolio application built in Python, Panel and SQL. It demonstrates both reusable analytical logic and a code-driven, interactive dashboard, without using any real employee or applicant data.
 
+## Dashboard preview
+
+![Actual running dashboard on demo data](docs/dashboard.png)
+
 ## Run
 
 Python 3.11+.

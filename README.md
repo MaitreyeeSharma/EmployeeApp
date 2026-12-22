@@ -6,6 +6,10 @@ A Python/SQL executive analytics portfolio project for workforce and recruitment
 ## Business problem
 A leadership team needs a consistent view of workforce movement, retention, recruiting conversion and headcount planning. This application translates a reusable metric layer into an interactive, filtered management dashboard and a seven-sheet Excel export.
 
+## Application preview
+
+![Running application preview on fictional demonstration data](docs/dashboard.png)
+
 ## Application
 | View | Analytics |
 |---|---|

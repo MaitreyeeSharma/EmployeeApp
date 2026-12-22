@@ -1,8 +1,26 @@
 # Workforce & Recruitment Analytics
 
+## Problem
+
+Recruiters need to see which hiring stages lose candidates. Aggregate headcount obscures differences between teams and recruiting cohorts.
+
+See the [system architecture](#architecture) for the main pipeline.
+
+## Hiring funnel review
+
+Enter cumulative counts from a single cohort per row. Each stage must be a subset of the preceding stage. A dash marks an empty denominator.
+
+![Hiring funnel review running locally with fictional input](review/preview.png)
+
+Download the repository and open [review/index.html](review/index.html) locally. Expand **Edit input records**, change the example JSON and select **Apply changes**. Filter the table to export just the visible rows. This standalone tool processes up to 500 records in memory and has no live connection to the main application.
+
+Run `node review/analysis.test.cjs` from the repository root to check the calculations and input validation with Node.js 22.
+
+## Project overview
+
 **An interactive HR KPI dashboard and Excel report, built with Python, Panel, Plotly and SQL on a synthetic HR warehouse.**
 
-[![CI](https://github.com/MaitreyeeSharma/EmployeeApp/actions/workflows/ci.yml/badge.svg)](https://github.com/MaitreyeeSharma/EmployeeApp/actions/workflows/ci.yml)
+[![CI](https://github.com/MaitreyeeSharma/Workforce-Recruitment-Analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/MaitreyeeSharma/Workforce-Recruitment-Analytics/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://img.shields.io/badge/types-mypy-blue)](https://mypy-lang.org/)
@@ -88,7 +106,7 @@ flowchart LR
 ### Installation
 
 ```bash
-git clone https://github.com/MaitreyeeSharma/EmployeeApp.git
+git clone https://github.com/MaitreyeeSharma/Workforce-Recruitment-Analytics.git
 cd EmployeeApp
 python -m venv .venv
 ```
